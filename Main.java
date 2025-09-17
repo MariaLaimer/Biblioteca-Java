@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Comparator;
 import java.util.List;
 
 public class Main {
@@ -81,9 +82,26 @@ public class Main {
     }
 
     private static void listarAcervo() {
-        var acervo = biblioteca.pesquisar(); // O tipo dessa var é a mesma da 'biblioteca.pesquisar()'', que é uma lista.
+        var acervo = biblioteca.pesquisar(); // O tipo dessa var é a mesma da 'biblioteca.pesquisar()'', uma lista.
         // List<Livro> acervo = biblioteca.pesquisar(); --> Também é válido!!!
-        imprimirLista(acervo);
+        String menuListar = """
+                Escolha uma das opções de listagem abaixo:
+                1 - Listar Acervo.
+                2 - Listar acervo por Ano de Publicação.
+                """;
+        System.out.println(menuListar);
+        int opcaoListar = Input.scanInt("Digite sua escolha: ", scan);
+        switch (opcaoListar) {
+            case 1:
+                imprimirLista(acervo);
+                break;
+            case 2:
+                acervo.sort(Comparator.comparingInt(Livro::getPublicacao));
+                imprimirLista(acervo);
+                break;
+            default:
+                break;
+        }
     }
 
     private static void removerLivro() {
