@@ -4,20 +4,20 @@ import java.util.List;
 
 //Camada de Negócios: Não interage com usuário diretamente.
 public class Biblioteca {
-    private List<Livro> acervo; //Lista 'acervo' que recebe objetos tipo 'Livro'.
-    
-    public Biblioteca(){
+    private List<Livro> acervo; // Lista 'acervo' que recebe objetos tipo 'Livro'.
+
+    public Biblioteca() {
         this.acervo = new ArrayList<>();
     }
 
-    public Livro adicionar(Livro livro) throws Exception { //Função retorna 'Livro' e recebe um parâmetro('livro') do tipo 'Livro'.
+    public Livro adicionar(Livro livro) throws Exception { // Função retorna 'Livro' e recebe um parâmetro('livro') do
+                                                           // tipo 'Livro'.
         if (livro == null) {
             throw new Exception("Livro não pode ser nulo!");
         }
-        
+
         livro.setTitulo(livro.getTitulo().trim());
-        
-        
+
         if (livro.getTitulo() == null || livro.getTitulo().isEmpty()) {
             throw new Exception("Título não pode ser nulo!");
         }
@@ -38,7 +38,14 @@ public class Biblioteca {
 
         acervo.add(livro);
         return livro;
-    }    
+    }
+
+    public void remover(Livro livro) throws Exception {
+        if (acervo.isEmpty()) {
+            throw new Exception("Sem livros para serem excluídos!");
+        }
+        acervo.remove(livro);
+    }
 
     public List<Livro> pesquisar() {
         return acervo;
@@ -50,12 +57,26 @@ public class Biblioteca {
 
     public List<Livro> pesquisar(String titulo, String autor) {
         List<Livro> livrosEncontrados = new ArrayList<>();
-        for (Livro livro: acervo) {
+        for (Livro livro : acervo) {
             if (livro.getTitulo().toLowerCase().contains(titulo.toLowerCase())) {
-                if  (autor == null || livro.getAutor().toLowerCase().contains(autor.toLowerCase())) {
+                if (autor == null || livro.getAutor().toLowerCase().contains(autor.toLowerCase())) {
+                    livrosEncontrados.add(livro);
+                }
+            }
+        }
+        return livrosEncontrados;
+    }
+
+    public List<Livro> pesquisar(String titulo, int ano1, int ano2) {
+        List<Livro> livrosEncontrados = new ArrayList<>();
+        for (Livro livro : acervo) {
+            if (livro.getTitulo().toLowerCase().contains(titulo.toLowerCase())) {
+                if (livro.getPublicacao() >= ano1 && livro.getPublicacao() <= ano2) {
                     livrosEncontrados.add(livro);
                 }
             }
         } return livrosEncontrados;
-}
+
+    }
+
 }
