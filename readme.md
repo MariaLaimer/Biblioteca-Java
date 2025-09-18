@@ -4,7 +4,9 @@ Um sistema de **gerenciamento de Livros**, completamente desenvolvido em **Java*
 
 
 ## Funcionalidades:
-- Cadastrar Livros (título, autor, ano de publicação, número de páginas).
+- Cadastrar Livros (Título, Autor, Ano de Publicação, Número de Páginas).
+  - Livros Físicos: + (Número de Exemplares e Dimensões).
+  - Livros Digitais: + (Formato do Arquivo e Tamanho do arquivo).
 - Remover Livros do Acervo.
 - Listar todos os Livros em ordem de publicação.
 - Pesquisar Livros por:

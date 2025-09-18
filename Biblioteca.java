@@ -47,6 +47,7 @@ public class Biblioteca {
         acervo.remove(livro);
     }
 
+    //Polimorfismo Estático(Sobrecarga de métodos): pesquisar().
     public List<Livro> pesquisar() {
         return acervo;
     }

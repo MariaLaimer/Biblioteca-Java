@@ -46,7 +46,5 @@ public class Livro{ // Classe Livro!!!
     public String toString() {
         return "Título =" + titulo + ", Autor =" + autor + ", Publicação =" + publicacao + ", Nº Págs ="
                 + numeroPaginas;
-    }
-
-    
+    }   
 }
