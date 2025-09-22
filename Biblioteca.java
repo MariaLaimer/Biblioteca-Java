@@ -4,6 +4,11 @@ import java.util.List;
 
 //Camada de Negócios: Não interage com usuário diretamente.
 public class Biblioteca {
+    // Como esses métodos são estáticos, eles fazem parte da classe e não da
+    // instância, ou seja, se eu tiver 100 Bibliotecas, ao invés de 100 anos min, eu
+    // tenho 1 ano min:
+    private static final int ANO_PUBLICACAO_MIN = 1800; // 'Final' torna uma 'variável' em 'constante', ou seja, não
+                                                        // pode mais ser modificada.
     private List<Livro> acervo; // Lista 'acervo' que recebe objetos tipo 'Livro'.
 
     public Biblioteca() {
@@ -28,7 +33,7 @@ public class Biblioteca {
         }
 
         int anoAtual = LocalDate.now().getYear();
-        if (livro.getPublicacao() < 1800 || livro.getPublicacao() > anoAtual) {
+        if (livro.getPublicacao() < ANO_PUBLICACAO_MIN || livro.getPublicacao() > anoAtual) {
             throw new Exception("Ano de publicação deve estar entre 1800 e" + anoAtual);
         }
 
@@ -47,7 +52,7 @@ public class Biblioteca {
         acervo.remove(livro);
     }
 
-    //Polimorfismo Estático(Sobrecarga de métodos): pesquisar().
+    // Polimorfismo Estático(Sobrecarga de métodos): pesquisar().
     public List<Livro> pesquisar() {
         return acervo;
     }
@@ -76,7 +81,8 @@ public class Biblioteca {
                     livrosEncontrados.add(livro);
                 }
             }
-        } return livrosEncontrados;
+        }
+        return livrosEncontrados;
 
     }
 

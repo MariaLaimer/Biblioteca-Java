@@ -1,6 +1,6 @@
 # Sistema de Biblioteca em Java
 
-Um sistema de **gerenciamento de Livros**, completamente desenvolvido em **Java** Versão 21 e com comentários para melhor entendimento!
+Um sistema de **Gerenciamento de Livros**, completamente desenvolvido em **Java** Versão 21 e com comentários para melhor entendimento de conteúdos como: Polimorfismo Estático/Dinâmico, tipos de métodos, heranças...
 
 
 ## Funcionalidades:

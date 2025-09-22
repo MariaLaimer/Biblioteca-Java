@@ -1,4 +1,4 @@
-public class LivroDigital extends Livro { // LivroDigital é uma 'extensão' de Livro.
+public final class LivroDigital extends Livro { // LivroDigital é uma 'extensão' de Livro.
     private String formatoArquivo;
     private double tamanhoArquivo;
 
@@ -45,4 +45,8 @@ public class LivroDigital extends Livro { // LivroDigital é uma 'extensão' de 
                                             // fiz tudo de maneira get().
     }
 
+    @Override
+    public String getTipoLivro() {
+        return "Livro Digital";
+    }
 }

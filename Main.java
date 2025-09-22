@@ -99,7 +99,7 @@ public class Main {
                 double tamanho = new java.util.Scanner(System.in).nextDouble();
                 LivroDigital novoLivroD = new LivroDigital(titulo, autor, publicacao, numeroPaginas, formato, tamanho);
                 try { // Já que a função 'adicionar'(Biblioteca.java) pode dar erro, usamos o 'try'.
-                    biblioteca.adicionar(novoLivroD);
+                    biblioteca.adicionar(novoLivroD); //'Biblioteca' é a classe e 'biblioteca' é uma instância.
                     System.out.println("Livro Digital adicionado com sucesso!");
                 } catch (Exception e) {
                     System.out.println("Erro: " + e.getMessage());
@@ -136,7 +136,7 @@ public class Main {
         }
     }
 
-    private static void removerLivro() {
+    private static void removerLivro() { 
         var acervo = biblioteca.pesquisar();
         imprimirLista(acervo);
         int indice = Input.scanInt("Digite o índice do Livro que deseja remover: ", scan);

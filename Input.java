@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+//Como os 2 métodos são static, eles podem ser chamados sem instanciar a classe(Input input = new Input()).
 public class Input {
     public static int scanInt(String message, Scanner scan) {
         while (true) {
