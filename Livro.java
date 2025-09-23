@@ -54,15 +54,14 @@ public abstract class Livro { // Classe Abstrata(base), ou seja, não pode ser i
 
     @Override // Anotação: Sobreescrever.
     public String toString() {
-        return "Tipo = " + getTipoLivro() + ", Título = " + titulo + ", Autor = " + autor + ", Publicação = " + publicacao + ", Nº Págs = "
-                + numeroPaginas;
+        return "Tipo = " + getTipoLivro() + ", Título = " + titulo + ", Autor = " + autor + ", Publicação = "
+                + publicacao + " (" + calcularTempoPublicacao() + " anos)" + ", Nº Págs = " + numeroPaginas;
     }
 
-     public final int getTempoPublicacao() { //Métodos finais não podem ser sobreescritos!
+    public final int calcularTempoPublicacao() { // Métodos finais não podem ser sobreescritos!
         int anoAtual = LocalDate.now().getYear();
         return anoAtual - this.getPublicacao();
     }
-
 
     public abstract String getTipoLivro(); // Todas subclasses(LivroDigital/LivroFisico) da classe base(Livro) hão de
                                            // ter esse método. Isso só pode ser deeclarado em uma classe Abstrata.
