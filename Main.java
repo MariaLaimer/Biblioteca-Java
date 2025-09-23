@@ -20,7 +20,7 @@ public class Main {
                 """;
         int opcao;
         do {
-            System.out.print("\033[H\033[2J");
+            System.out.print("\033[H\033[2J"); //Mesma coisa que 'os.system("cls")' em Python!
             System.out.print(menu);
             opcao = Input.scanInt("Digite sua escolha: ", scan);
             switch (opcao) {
@@ -73,7 +73,6 @@ public class Main {
                 1 - Livro Físico.
                 2 - Livro Digital.
                 """;
-        var acervo = biblioteca.pesquisar();
         String titulo = Input.scanString("Digite o título: ", scan);
         String autor = Input.scanString("Digite o autor: ", scan);
         int publicacao = Input.scanInt("Digite o ano de publicação: ", scan);
@@ -217,6 +216,7 @@ public class Main {
                 try {
                     int opcaoEditar;
                     do {
+                        System.out.print("\033[H\033[2J");
                         System.out.println("Livro a ser editado: " + livroEditar);
                         if (livroEditar instanceof LivroFisico) {
                             System.out.println(menuEdicaoFis);

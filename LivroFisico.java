@@ -40,6 +40,6 @@ public final class LivroFisico extends Livro { // Classe Final(Não pode ser her
 
     @Override
     public String getTipoLivro() {
-        return "Livro Físico";
+        return "Físico";
     }
 }

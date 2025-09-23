@@ -54,7 +54,7 @@ public abstract class Livro { // Classe Abstrata(base), ou seja, não pode ser i
 
     @Override // Anotação: Sobreescrever.
     public String toString() {
-        return "Título =" + titulo + ", Autor =" + autor + ", Publicação =" + publicacao + ", Nº Págs ="
+        return "Tipo = " + getTipoLivro() + ", Título = " + titulo + ", Autor = " + autor + ", Publicação = " + publicacao + ", Nº Págs = "
                 + numeroPaginas;
     }
 
